@@ -22,6 +22,8 @@ RUN apt update && apt upgrade -y && apt install -y --no-install-recommends \
     util-linux \
     ca-certificates \
     curl \
+    lldb \
+    gdb \
  && apt clean \
  && rm -rf /var/lib/apt/lists/*
 
