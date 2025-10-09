@@ -1,20 +1,24 @@
 {
-    "configurations": [
-        {
-            "name": "Mac",
-            "includePath": [
-                "${workspaceFolder}/**",
-                "/opt/homebrew/Cellar/emscripten/4.0.15/libexec/cache/sysroot/include",
-                "/opt/homebrew/Cellar/emscripten/4.0.15/libexec/cache/sysroot/include/compat",
-                "/opt/homebrew/Cellar/emscripten/4.0.15/libexec/cache/sysroot/include/fakesdl",
-                "/opt/homebrew/Cellar/emscripten/4.0.15/libexec/cache/sysroot/include/webgpu"
-            ],
-            "defines": [],
-            "compilerPath": "/usr/bin/clang",
-            "cStandard": "c17",
-            "cppStandard": "c++17",
-            "intelliSenseMode": "macos-clang-arm64"
-        }
-    ],
-    "version": 4
+  "configurations": [
+    {
+      "name": "Emscripten (DevContainer)",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "/opt/emsdk/upstream/emscripten/cache/sysroot/include/fakesdl",
+        "/opt/emsdk/upstream/emscripten/cache/sysroot/include/compat",
+        "/opt/emsdk/upstream/emscripten/cache/sysroot/include/c++/v1",
+        "/opt/emsdk/upstream/lib/clang/22/include",
+        "/opt/emsdk/upstream/emscripten/cache/sysroot/include"
+      ],
+      "defines": [
+        "EMSCRIPTEN"
+      ],
+      "compilerPath": "/opt/emsdk/upstream/bin/clang",
+      "cStandard": "c17",
+      "cppStandard": "c++17",
+      "intelliSenseMode": "linux-clang-x64",
+      "compileCommands": "${workspaceFolder}/build/compile_commands.json"
+    }
+  ],
+  "version": 4
 }

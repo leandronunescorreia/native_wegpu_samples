@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug WebAssembly (Chrome)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "url": "http://localhost:8080/main.html",
+      "webRoot": "${workspaceFolder}/build",
+      "sourceMaps": true,
+      "preLaunchTask": "Emscripten: Build",
+      "runtimeArgs": [
+        "--enable-precise-memory-info",
+        "--js-flags=--experimental-wasm-simd"
+      ]
+    }
+  ]
+}

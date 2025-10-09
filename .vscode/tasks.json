@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Emscripten: Configure",
+      "type": "shell",
+      "command": "emcmake cmake -S . -B build",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Emscripten: Build",
+      "type": "shell",
+      "command": "emmake make -C build",
+      "dependsOn": ["Emscripten: Configure"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Emscripten: Clean",
+      "type": "shell",
+      "command": "rm -rf build",
+      "problemMatcher": []
+    }
+  ]
+}
