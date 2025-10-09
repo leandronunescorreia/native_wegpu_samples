@@ -88,3 +88,35 @@ Add these paths to the `includePath` array in `.vscode/c_cpp_properties.json`:
 ```
 
 This will enable VS Code IntelliSense to find Emscripten and WebGPU headers.
+
+
+
+### devContainer test
+
+To test if devcontainer environment works, run this commands bellow:
+
+
+```bash
+emcc --version
+em++ --version
+emrun --version
+```
+
+```bash
+echo '#include <emscripten.h> \
+int main() { EM_ASM({ console.log("Hello from WASM!"); }); return 0; }' > test.cpp
+
+emcc test.cpp -o test.html
+```
+
+
+## experimental command
+
+```bash
+em++ main.cpp -o main.html -sUSE_WEBGPU=1 -sASSERTIONS=1 -sALLOW_MEMORY_GROWTH=1 -sFORCE_FILESYSTEM=1
+```
+
+rm -rf build/* && \
+emcmake cmake -S . -B build && \
+cd build && \
+make
