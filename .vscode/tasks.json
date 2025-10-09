@@ -2,21 +2,33 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Emscripten: Configure",
+      "label": "Emscripten: Configure (Debug)",
       "type": "shell",
-      "command": "emcmake cmake -S . -B build",
+      "command": "emcmake cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug",
       "group": "build",
       "problemMatcher": []
     },
     {
-      "label": "Emscripten: Build",
+      "label": "Emscripten: Configure (Release)",
+      "type": "shell",
+      "command": "emcmake cmake -S . -B build -DCMAKE_BUILD_TYPE=Release",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Emscripten: Build (Debug)",
       "type": "shell",
       "command": "emmake make -C build",
-      "dependsOn": ["Emscripten: Configure"],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
+      "dependsOn": ["Emscripten: Configure (Debug)"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Emscripten: Build (Release)",
+      "type": "shell",
+      "command": "emmake make -C build",
+      "dependsOn": ["Emscripten: Configure (Release)"],
+      "group": "build",
       "problemMatcher": []
     },
     {
