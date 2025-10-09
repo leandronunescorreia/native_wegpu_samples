@@ -7,9 +7,6 @@
 #include <cstdio>
 #include <memory>
 
-
-
-
 void adapterCallback(
     WGPURequestAdapterStatus status,
     WGPUAdapter cAdapter,
