@@ -40,7 +40,8 @@
                 "ms-vscode.cpptools-themes",
                 "ms-vscode.makefile-tools",
                 "ms-vscode.cmake-tools",
-                "ms-vscode.live-server"
+                "ms-vscode.live-server",
+                "llvm-vs-code-extensions.lldb-dap"
             ]
         }
     },
