@@ -1,4 +1,3 @@
-#!/bin/bash
 set -e
 
 CMD=${1:-build}
